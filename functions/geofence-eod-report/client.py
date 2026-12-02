@@ -112,39 +112,36 @@ class SamsaraClient:
         *,
         tag_ids: list[str] | None = None,
         time_iso: str | None = None,
-        include_engine_states: bool = True,
     ) -> list[dict[str, Any]]:
-        types = "gps,engineStates" if include_engine_states else "gps"
-        query: dict[str, Any] = {"types": types}
+        query: dict[str, Any] = {"types": "gps"}
         if tag_ids:
             query["tagIds"] = tag_ids
         if time_iso:
             query["time"] = time_iso
         return self.paginate("/fleet/vehicles/stats", query=query)
 
-    def list_asset_status_readings(
+    def list_assets(
         self,
         *,
-        entity_ids: list[str] | None = None,
-        as_of_time: str | None = None,
+        tag_ids: list[str] | None = None,
+        include_attributes: bool = True,
+        ids: list[str] | None = None,
     ) -> list[dict[str, Any]]:
-        query: dict[str, Any] = {
-            "readingIds": "assetStatus",
-            "entityType": "asset",
-        }
-        if as_of_time:
-            query["asOfTime"] = as_of_time
-        if not entity_ids:
-            return self.paginate("/readings/latest", query=query)
+        query: dict[str, Any] = {}
+        if tag_ids:
+            query["tagIds"] = tag_ids
+        if include_attributes:
+            query["includeAttributes"] = "1"
+        if not ids:
+            return self.paginate("/assets", query=query, limit=300)
 
         rows: list[dict[str, Any]] = []
-        # Keep URL length reasonable; batch entity IDs.
         batch_size = 50
-        for i in range(0, len(entity_ids), batch_size):
-            batch = entity_ids[i : i + batch_size]
+        for i in range(0, len(ids), batch_size):
+            batch = ids[i : i + batch_size]
             batch_query = dict(query)
-            batch_query["entityIds"] = batch
-            rows.extend(self.paginate("/readings/latest", query=batch_query))
+            batch_query["ids"] = batch
+            rows.extend(self.paginate("/assets", query=batch_query, limit=300))
         return rows
 
     def list_trailer_gps(

@@ -4,37 +4,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "functions" / "geofence-eod-report"))
 
-from status import format_status, resolve_asset_status, status_class  # noqa: E402
+from status import (  # noqa: E402
+    attribute_string_value,
+    format_status,
+    resolve_attribute_status,
+    status_class,
+)
 
 
 def test_format_status_labels():
-    assert format_status("movementStart") == "Moving"
-    assert format_status("stopped") == "Stopped"
-    assert format_status("equipmentOn") == "Equipment on"
-    assert format_status("Idle") == "Idling"
+    assert format_status("In service") == "In service"
+    assert format_status("in service") == "In service"
+    assert format_status("OUT OF SERVICE") == "Out of service"
+    assert format_status("out-of-service") == "Out of service"
+    assert format_status(None) == "Unknown"
 
 
-def test_resolve_prefers_reading_over_engine_and_speed():
-    label, raw = resolve_asset_status(
-        reading_status="movementStart",
-        engine_state="Off",
-        speed_mph=0,
-    )
-    assert label == "Moving"
-    assert raw == "movementStart"
+def test_attribute_string_value():
+    attrs = [
+        {"id": "1", "name": "Ownership", "stringValues": ["Owned"]},
+        {"id": "2", "name": "Asset Status", "stringValues": ["In service"]},
+    ]
+    assert attribute_string_value(attrs, "Asset Status") == "In service"
+    assert attribute_string_value(attrs, "Missing") is None
 
 
-def test_resolve_falls_back_to_engine_then_speed():
-    label, _ = resolve_asset_status(engine_state="Idle", speed_mph=12)
-    assert label == "Idling"
-    label, _ = resolve_asset_status(speed_mph=12)
-    assert label == "Moving"
-    label, _ = resolve_asset_status(speed_mph=0)
-    assert label == "Stopped"
+def test_resolve_attribute_status():
+    label, raw = resolve_attribute_status("Out of service")
+    assert label == "Out of service"
+    assert raw == "Out of service"
+    label, raw = resolve_attribute_status(None)
+    assert label == "Unknown"
+    assert raw == "unknown"
 
 
 def test_status_class():
-    assert status_class("Moving") == "status-active"
-    assert status_class("Stopped") == "status-stopped"
-    assert status_class("Idling") == "status-idle"
+    assert status_class("In service") == "status-in-service"
+    assert status_class("Out of service") == "status-out-of-service"
     assert status_class("Unknown") == "status-unknown"

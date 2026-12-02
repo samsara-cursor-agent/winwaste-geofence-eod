@@ -34,8 +34,8 @@ def main() -> None:
             reverse_geo="Orange, CT",
             geofence_ids=["g1"],
             geofence_names=["Town of Orange"],
-            status="Stopped",
-            status_raw="stopped",
+            status="In service",
+            status_raw="In service",
         ),
         AssetSnapshot(
             id="2",
@@ -48,8 +48,8 @@ def main() -> None:
             reverse_geo="Norwalk, CT",
             geofence_ids=["g2"],
             geofence_names=["WIN Norwalk"],
-            status="Moving",
-            status_raw="movementStart",
+            status="In service",
+            status_raw="In service",
         ),
         AssetSnapshot(
             id="3",
@@ -62,8 +62,8 @@ def main() -> None:
             reverse_geo="Bridgeport, CT",
             geofence_ids=["g3"],
             geofence_names=["Bridgeport WTE"],
-            status="Equipment on",
-            status_raw="equipmentOn",
+            status="Out of service",
+            status_raw="Out of service",
         ),
         AssetSnapshot(
             id="4",
@@ -76,8 +76,8 @@ def main() -> None:
             reverse_geo="Stamford, CT",
             geofence_ids=[],
             geofence_names=[],
-            status="Moving",
-            status_raw="movementStart",
+            status="Out of service",
+            status_raw="Out of service",
         ),
         AssetSnapshot(
             id="5",
@@ -90,8 +90,8 @@ def main() -> None:
             reverse_geo="Orange, CT",
             geofence_ids=["g1"],
             geofence_names=["Town of Orange"],
-            status="Stopped",
-            status_raw="stopped",
+            status="In service",
+            status_raw="In service",
         ),
     ]
 
