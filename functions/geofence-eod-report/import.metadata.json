@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/samsarahq/functions-examples/refs/heads/main/.schemas/importMetadata.schema.json",
+  "name": "geofence-eod-report",
+  "description": "End-of-day WinWaste-styled HTML report of which assets are inside each geofence, with totals.",
+  "eventParameters": {
+    "TagNames": "WFT,WFC,POT Trailer",
+    "TagIds": "",
+    "AddressTagIds": "",
+    "IncludeVehicles": "1",
+    "IncludeTrailers": "1",
+    "IncludeEmptyGeofences": "1",
+    "PreferApiAddress": "1",
+    "IncludeAssetStatus": "1",
+    "Timezone": "America/New_York",
+    "SnapshotTime": "",
+    "ReportTitle": "Geofence End of Day Report",
+    "ReportSubtitle": "Assets currently inside each geofence at end of day, with totals by site.",
+    "StoragePrefix": "geofence-eod",
+    "WebhookUrl": ""
+  },
+  "secretsKeys": ["SAMSARA_API_TOKEN"],
+  "handler": "entrypoint.main"
+}
