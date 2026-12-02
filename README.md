@@ -47,8 +47,8 @@ GitHub Importer can also load `functions/geofence-eod-report/` via `import.metad
 | `IncludeTrailers` | `1` | Include trailer GPS snapshot |
 | `IncludeEmptyGeofences` | `1` | Keep zero-count geofences in the report |
 | `PreferApiAddress` | `1` | Prefer vehicle stats `gps.address` when present |
-| `IncludeAssetStatus` | `1` | Include status column from the Asset Status attribute |
-| `StatusAttributeName` | `Asset Status` | Attribute name to read (`In service` / `Out of service`) |
+| `IncludeAssetStatus` | `1` | Include status column from the Maintenance Status attribute |
+| `StatusAttributeName` | `Maintenance Status` | Attribute name to read (`In service` / `Out of service`) |
 | `Timezone` | `America/New_York` | Display timezone |
 | `SnapshotTime` | _(now)_ | Optional RFC 3339 historical snapshot |
 | `ReportTitle` / `ReportSubtitle` | WinWaste-style copy | Report headings |
@@ -73,7 +73,7 @@ python3 -m pytest -q
 
 ## Status column
 
-Status comes from the asset attribute named **Asset Status** (override with `StatusAttributeName`), loaded via `GET /assets?includeAttributes=[REDACTED]`.
+Status comes from the asset attribute named **Maintenance Status** (override with `StatusAttributeName`), loaded via `GET /assets?includeAttributes=true`.
 
 Expected values:
 
