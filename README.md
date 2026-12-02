@@ -47,7 +47,8 @@ GitHub Importer can also load `functions/geofence-eod-report/` via `import.metad
 | `IncludeTrailers` | `1` | Include trailer GPS snapshot |
 | `IncludeEmptyGeofences` | `1` | Keep zero-count geofences in the report |
 | `PreferApiAddress` | `1` | Prefer vehicle stats `gps.address` when present |
-| `IncludeAssetStatus` | `1` | Include current asset status column (`assetStatus` readings) |
+| `IncludeAssetStatus` | `1` | Include status column from the Asset Status attribute |
+| `StatusAttributeName` | `Asset Status` | Attribute name to read (`In service` / `Out of service`) |
 | `Timezone` | `America/New_York` | Display timezone |
 | `SnapshotTime` | _(now)_ | Optional RFC 3339 historical snapshot |
 | `ReportTitle` / `ReportSubtitle` | WinWaste-style copy | Report headings |
@@ -72,10 +73,13 @@ python3 -m pytest -q
 
 ## Status column
 
-Current asset status is resolved in this order:
+Status comes from the asset attribute named **Asset Status** (override with `StatusAttributeName`), loaded via `GET /assets?includeAttributes=[REDACTED]`.
 
-1. Readings snapshot `assetStatus` (`/readings/latest`)
-2. Vehicle `engineStates` (`On` / `Off` / `Idle`)
-3. GPS speed fallback (`Moving` if ≥ 0.5 mph, else `Stopped`)
+Expected values:
 
-Token scope needed for readings: **Read Readings**.
+- `In service`
+- `Out of service`
+
+Missing/blank values show as **Unknown**.
+
+Token scopes: **Read Assets** (for attributes), plus Read Vehicles / Trailer Statistics / Addresses / Tags.
