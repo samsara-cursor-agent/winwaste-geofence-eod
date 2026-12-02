@@ -439,9 +439,8 @@ CSS = """
       height: 8px;
       background: var(--muted);
     }
-    .status.status-active::before { background: var(--signal); }
-    .status.status-idle::before { background: #C48A1A; }
-    .status.status-stopped::before { background: var(--ink); }
+    .status.status-in-service::before { background: var(--signal); }
+    .status.status-out-of-service::before { background: var(--ink); }
     .status.status-unknown::before { background: #9A9690; }
     .num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
     .muted { color: var(--muted); }
@@ -666,10 +665,10 @@ def render_report(data: ReportData) -> str:
     </div>
     <p class="note">
       Membership is computed from each asset's latest GPS fix against Address geofences
-      (circle radius or polygon). Overlapping geofences list every match. Status uses
-      Readings assetStatus when available, then vehicle engine state, then GPS speed.
-      Use search to filter by asset, geofence, or status. Click a column header to sort;
-      click again to reverse.
+      (circle radius or polygon). Overlapping geofences list every match. Status comes
+      from the Asset Status attribute (In service / Out of service). Use search to
+      filter by asset, geofence, or status. Click a column header to sort; click again
+      to reverse.
     </p>
   </main>
 
