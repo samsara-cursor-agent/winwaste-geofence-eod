@@ -28,8 +28,8 @@ def _sample_report() -> ReportData:
         gps_time="2026-11-23T22:00:00Z",
         geofence_ids=["g1"],
         geofence_names=["WIN Norwalk"],
-        status="Moving",
-        status_raw="movementStart",
+        status="In service",
+        status_raw="In service",
     )
     outside = AssetSnapshot(
         id="2",
@@ -39,8 +39,8 @@ def _sample_report() -> ReportData:
         latitude=41.0,
         longitude=-73.5,
         gps_time="2026-11-23T22:00:00Z",
-        status="Stopped",
-        status_raw="stopped",
+        status="Out of service",
+        status_raw="Out of service",
     )
     return ReportData(
         title="Geofence End of Day Report",
@@ -70,8 +70,9 @@ def test_render_contains_winwaste_palette_and_structure():
     assert "WFT992485" in html
     assert 'id="asset-table"' in html
     assert ">Status<" in html
-    assert "status-active" in html
-    assert "Moving" in html
+    assert "status-in-service" in html
+    assert "In service" in html
+    assert "Out of service" in html
 
 
 def test_summary_totals():

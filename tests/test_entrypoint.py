@@ -52,7 +52,7 @@ class FakeClient:
             {"id": "tr2", "name": "WFC448812", "tags": [{"name": "WFC"}]},
         ]
 
-    def list_vehicle_gps(self, *, tag_ids=None, time_iso=None, include_engine_states=True):
+    def list_vehicle_gps(self, *, tag_ids=None, time_iso=None):
         return [
             {
                 "id": "v1",
@@ -65,7 +65,6 @@ class FakeClient:
                     "reverseGeo": {"formattedLocation": "Orange, CT"},
                     "address": {"id": "g1", "name": "Town of Orange"},
                 },
-                "engineStates": {"time": "2026-11-23T22:00:00Z", "value": "Idle"},
             }
         ]
 
@@ -95,30 +94,45 @@ class FakeClient:
             },
         ]
 
-    def list_asset_status_readings(self, *, entity_ids=None, as_of_time=None):
+    def list_assets(self, *, tag_ids=None, include_attributes=True, ids=None):
         return [
             {
-                "readingId": "assetStatus",
-                "entityId": "v1",
-                "value": "stopped",
-                "happenedAtTime": "2026-11-23T22:00:00Z",
+                "id": "v1",
+                "name": "Truck 1",
+                "attributes": [
+                    {
+                        "id": "a1",
+                        "name": "Asset Status",
+                        "stringValues": ["In service"],
+                    }
+                ],
             },
             {
-                "readingId": "assetStatus",
-                "entityId": "tr1",
-                "value": "equipmentOn",
-                "happenedAtTime": "2026-11-23T22:01:00Z",
+                "id": "tr1",
+                "name": "POTR065001",
+                "attributes": [
+                    {
+                        "id": "a1",
+                        "name": "Asset Status",
+                        "stringValues": ["Out of service"],
+                    }
+                ],
             },
             {
-                "readingId": "assetStatus",
-                "entityId": "tr2",
-                "value": "movementStart",
-                "happenedAtTime": "2026-11-23T22:02:00Z",
+                "id": "tr2",
+                "name": "WFC448812",
+                "attributes": [
+                    {
+                        "id": "a1",
+                        "name": "Asset Status",
+                        "stringValues": ["In service"],
+                    }
+                ],
             },
         ]
 
 
-def test_build_report_groups_assets():
+def test_build_report_groups_assets_and_reads_attribute_status():
     report = build_report(
         client=FakeClient(),
         event={
@@ -126,6 +140,8 @@ def test_build_report_groups_assets():
             "IncludeVehicles": "1",
             "IncludeTrailers": "1",
             "IncludeEmptyGeofences": "1",
+            "IncludeAssetStatus": "1",
+            "StatusAttributeName": "Asset Status",
             "Timezone": "America/New_York",
         },
         now=datetime(2026, 11, 23, 22, 5, tzinfo=timezone.utc),
@@ -142,6 +158,6 @@ def test_build_report_groups_assets():
     assert report.empty_geofences == 1
 
     by_name = {a.name: a for a in report.assets}
-    assert by_name["Truck 1"].status == "Stopped"
-    assert by_name["POTR065001"].status == "Equipment on"
-    assert by_name["WFC448812"].status == "Moving"
+    assert by_name["Truck 1"].status == "In service"
+    assert by_name["POTR065001"].status == "Out of service"
+    assert by_name["WFC448812"].status == "In service"
