@@ -1,9 +1,9 @@
-"""Resolve Asset Status attribute values for the EOD report."""
+"""Resolve Maintenance Status attribute values for the EOD report."""
 from __future__ import annotations
 
 from typing import Any
 
-DEFAULT_STATUS_ATTRIBUTE_NAME = "Asset Status"
+DEFAULT_STATUS_ATTRIBUTE_NAME = "Maintenance Status"
 
 STATUS_LABELS = {
     "in service": "In service",
