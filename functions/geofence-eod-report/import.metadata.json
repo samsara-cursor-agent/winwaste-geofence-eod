@@ -11,7 +11,7 @@
     "IncludeEmptyGeofences": "1",
     "PreferApiAddress": "1",
     "IncludeAssetStatus": "1",
-    "StatusAttributeName": "Asset Status",
+    "StatusAttributeName": "Maintenance Status",
     "Timezone": "America/New_York",
     "SnapshotTime": "",
     "ReportTitle": "Geofence End of Day Report",
