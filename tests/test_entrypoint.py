@@ -102,7 +102,7 @@ class FakeClient:
                 "attributes": [
                     {
                         "id": "a1",
-                        "name": "Asset Status",
+                        "name": "Maintenance Status",
                         "stringValues": ["In service"],
                     }
                 ],
@@ -113,7 +113,7 @@ class FakeClient:
                 "attributes": [
                     {
                         "id": "a1",
-                        "name": "Asset Status",
+                        "name": "Maintenance Status",
                         "stringValues": ["Out of service"],
                     }
                 ],
@@ -124,7 +124,7 @@ class FakeClient:
                 "attributes": [
                     {
                         "id": "a1",
-                        "name": "Asset Status",
+                        "name": "Maintenance Status",
                         "stringValues": ["In service"],
                     }
                 ],
@@ -141,7 +141,7 @@ def test_build_report_groups_assets_and_reads_attribute_status():
             "IncludeTrailers": "1",
             "IncludeEmptyGeofences": "1",
             "IncludeAssetStatus": "1",
-            "StatusAttributeName": "Asset Status",
+            "StatusAttributeName": "Maintenance Status",
             "Timezone": "America/New_York",
         },
         now=datetime(2026, 11, 23, 22, 5, tzinfo=timezone.utc),

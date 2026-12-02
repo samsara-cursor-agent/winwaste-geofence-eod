@@ -23,9 +23,9 @@ def test_format_status_labels():
 def test_attribute_string_value():
     attrs = [
         {"id": "1", "name": "Ownership", "stringValues": ["Owned"]},
-        {"id": "2", "name": "Asset Status", "stringValues": ["In service"]},
+        {"id": "2", "name": "Maintenance Status", "stringValues": ["In service"]},
     ]
-    assert attribute_string_value(attrs, "Asset Status") == "In service"
+    assert attribute_string_value(attrs, "Maintenance Status") == "In service"
     assert attribute_string_value(attrs, "Missing") is None
 
 
