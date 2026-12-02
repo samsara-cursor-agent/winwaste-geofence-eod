@@ -21,9 +21,9 @@ from samsarafnlogs import log, setup_logger_once
 from samsarafnregion import get_region
 from samsarafnsecrets import get_secrets
 from status import (
-    engine_state_from_stats,
-    reading_value,
-    resolve_asset_status,
+    DEFAULT_STATUS_ATTRIBUTE_NAME,
+    attribute_string_value,
+    resolve_attribute_status,
 )
 
 try:
@@ -166,11 +166,6 @@ def _snapshots_from_stats(
             geo_names = [m.name for m in matches]
 
         tags = _tag_names_for_entity(row) or tags_by_id.get(asset_id, [])
-        engine_state = engine_state_from_stats(row)
-        status, status_raw = resolve_asset_status(
-            engine_state=engine_state,
-            speed_mph=speed,
-        )
         snapshots.append(
             AssetSnapshot(
                 id=asset_id,
@@ -184,37 +179,38 @@ def _snapshots_from_stats(
                 speed_mph=speed,
                 geofence_ids=geo_ids,
                 geofence_names=geo_names,
-                status=status,
-                status_raw=status_raw,
+                status="Unknown",
+                status_raw="unknown",
             )
         )
     return snapshots
 
 
-def _status_index_from_readings(rows: list[dict[str, Any]]) -> dict[str, str]:
+def _status_index_from_assets(
+    rows: list[dict[str, Any]],
+    *,
+    attribute_name: str,
+) -> dict[str, str]:
     index: dict[str, str] = {}
     for row in rows:
-        reading_id = str(row.get("readingId") or "")
-        if reading_id and reading_id != "assetStatus":
+        entity_id = str(row.get("id") or "")
+        if not entity_id:
             continue
-        entity_id = str(row.get("entityId") or "")
-        value = reading_value(row)
-        if entity_id and value:
-            index[entity_id] = value
+        value = attribute_string_value(row.get("attributes") or [], attribute_name)
+        if value is not None and str(value).strip() != "":
+            index[entity_id] = str(value)
     return index
 
 
-def _apply_status_readings(assets: list[AssetSnapshot], status_by_id: dict[str, str]) -> None:
+def _apply_attribute_status(
+    assets: list[AssetSnapshot],
+    status_by_id: dict[str, str],
+) -> None:
     for asset in assets:
-        reading = status_by_id.get(asset.id)
-        if not reading:
-            continue
-        label, raw = resolve_asset_status(
-            reading_status=reading,
-            speed_mph=asset.speed_mph,
-        )
+        raw = status_by_id.get(asset.id)
+        label, status_raw = resolve_attribute_status(raw)
         asset.status = label
-        asset.status_raw = raw
+        asset.status_raw = status_raw
 
 
 def build_report(
@@ -291,17 +287,29 @@ def build_report(
     assets = list(deduped.values())
 
     include_status = _truthy(event.get("IncludeAssetStatus"), True)
+    status_attribute_name = (
+        event.get("StatusAttributeName") or DEFAULT_STATUS_ATTRIBUTE_NAME
+    ).strip() or DEFAULT_STATUS_ATTRIBUTE_NAME
     if include_status and assets:
         try:
-            reading_rows = client.list_asset_status_readings(
-                entity_ids=[a.id for a in assets if a.id],
-                as_of_time=snapshot_iso if snapshot_raw else None,
+            asset_rows = client.list_assets(
+                tag_ids=tag_ids or None,
+                include_attributes=True,
+                ids=[a.id for a in assets if a.id],
             )
-            _apply_status_readings(assets, _status_index_from_readings(reading_rows))
-            log(f"Applied assetStatus readings for {len(reading_rows)} rows")
+            status_by_id = _status_index_from_assets(
+                asset_rows,
+                attribute_name=status_attribute_name,
+            )
+            _apply_attribute_status(assets, status_by_id)
+            log(
+                f"Applied '{status_attribute_name}' attribute for "
+                f"{len(status_by_id)}/{len(assets)} assets"
+            )
         except SamsaraApiError as exc:
             log(
-                f"assetStatus readings unavailable ({exc.status_code}); using engine/speed fallbacks",
+                f"Unable to load '{status_attribute_name}' attribute "
+                f"({exc.status_code}); leaving status as Unknown",
                 level="warn",
             )
 
