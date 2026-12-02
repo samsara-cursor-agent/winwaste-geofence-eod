@@ -356,9 +356,8 @@
       height: 8px;
       background: var(--muted);
     }
-    .status.status-active::before { background: var(--signal); }
-    .status.status-idle::before { background: #C48A1A; }
-    .status.status-stopped::before { background: var(--ink); }
+    .status.status-in-service::before { background: var(--signal); }
+    .status.status-out-of-service::before { background: var(--ink); }
     .status.status-unknown::before { background: #9A9690; }
     .num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
     .muted { color: var(--muted); }
@@ -439,19 +438,19 @@
             <span class="tag">Town of Orange</span>
             <span class="tag-summary-count">2 assets</span>
           </div>
-          <div class="asset-pills"><span class="asset-pill"><span class="tag POT-Trailer">POT Trailer</span><strong>POTR065001</strong><span class="status status-stopped">Stopped</span></span><span class="asset-pill"><span class="tag WFC">WFC</span><strong>WFC440001</strong><span class="status status-stopped">Stopped</span></span></div>
+          <div class="asset-pills"><span class="asset-pill"><span class="tag POT-Trailer">POT Trailer</span><strong>POTR065001</strong><span class="status status-in-service">In service</span></span><span class="asset-pill"><span class="tag WFC">WFC</span><strong>WFC440001</strong><span class="status status-in-service">In service</span></span></div>
         </article><article class="tag-summary">
           <div class="tag-summary-head">
             <span class="tag">WIN Norwalk</span>
             <span class="tag-summary-count">1 asset</span>
           </div>
-          <div class="asset-pills"><span class="asset-pill"><span class="tag WFT">WFT</span><strong>WFT992485</strong><span class="status status-active">Moving</span></span></div>
+          <div class="asset-pills"><span class="asset-pill"><span class="tag WFT">WFT</span><strong>WFT992485</strong><span class="status status-in-service">In service</span></span></div>
         </article><article class="tag-summary">
           <div class="tag-summary-head">
             <span class="tag">Bridgeport WTE</span>
             <span class="tag-summary-count">1 asset</span>
           </div>
-          <div class="asset-pills"><span class="asset-pill"><span class="tag WFC">WFC</span><strong>WFC448812</strong><span class="status status-active">Equipment on</span></span></div>
+          <div class="asset-pills"><span class="asset-pill"><span class="tag WFC">WFC</span><strong>WFC448812</strong><span class="status status-out-of-service">Out of service</span></span></div>
         </article><article class="tag-summary empty">
           <div class="tag-summary-head">
             <span class="tag">WIN Somers</span>
@@ -469,7 +468,7 @@
             <span class="tag">Outside geofence</span>
             <span class="tag-summary-count">1 asset</span>
           </div>
-          <div class="asset-pills"><span class="asset-pill"><span class="tag WFT">WFT</span><strong>WFT991100</strong><span class="status status-active">Moving</span></span></div>
+          <div class="asset-pills"><span class="asset-pill"><span class="tag WFT">WFT</span><strong>WFT991100</strong><span class="status status-out-of-service">Out of service</span></span></div>
         </article>
     </section>
 
@@ -503,7 +502,7 @@
           <tr
           data-asset="wfc448812"
           data-geofence="bridgeport wte"
-          data-status="equipment on"
+          data-status="out of service"
           data-type="trailer"
           data-lat="41.18"
           data-gps="2026-11-23T22:03:00Z">
@@ -514,7 +513,7 @@
             </div>
           </td>
           <td>Bridgeport WTE</td>
-          <td><span class="status status-active">Equipment on</span></td>
+          <td><span class="status status-out-of-service">Out of service</span></td>
           <td class="num">trailer</td>
           <td class="num">2026-11-23T22:03:00Z</td>
           <td class="num">41.18000, -73.13000</td>
@@ -522,7 +521,7 @@
         </tr><tr
           data-asset="potr065001"
           data-geofence="town of orange"
-          data-status="stopped"
+          data-status="in service"
           data-type="trailer"
           data-lat="41.278"
           data-gps="2026-11-23T22:01:00Z">
@@ -533,7 +532,7 @@
             </div>
           </td>
           <td>Town of Orange</td>
-          <td><span class="status status-stopped">Stopped</span></td>
+          <td><span class="status status-in-service">In service</span></td>
           <td class="num">trailer</td>
           <td class="num">2026-11-23T22:01:00Z</td>
           <td class="num">41.27800, -72.82000</td>
@@ -541,7 +540,7 @@
         </tr><tr
           data-asset="wfc440001"
           data-geofence="town of orange"
-          data-status="stopped"
+          data-status="in service"
           data-type="trailer"
           data-lat="41.2781"
           data-gps="2026-11-23T22:05:00Z">
@@ -552,7 +551,7 @@
             </div>
           </td>
           <td>Town of Orange</td>
-          <td><span class="status status-stopped">Stopped</span></td>
+          <td><span class="status status-in-service">In service</span></td>
           <td class="num">trailer</td>
           <td class="num">2026-11-23T22:05:00Z</td>
           <td class="num">41.27810, -72.82010</td>
@@ -560,7 +559,7 @@
         </tr><tr
           data-asset="wft992485"
           data-geofence="win norwalk"
-          data-status="moving"
+          data-status="in service"
           data-type="trailer"
           data-lat="41.12"
           data-gps="2026-11-23T22:02:00Z">
@@ -571,7 +570,7 @@
             </div>
           </td>
           <td>WIN Norwalk</td>
-          <td><span class="status status-active">Moving</span></td>
+          <td><span class="status status-in-service">In service</span></td>
           <td class="num">trailer</td>
           <td class="num">2026-11-23T22:02:00Z</td>
           <td class="num">41.12000, -73.42000</td>
@@ -579,7 +578,7 @@
         </tr><tr
           data-asset="wft991100"
           data-geofence="outside geofence"
-          data-status="moving"
+          data-status="out of service"
           data-type="trailer"
           data-lat="41.05"
           data-gps="2026-11-23T22:04:00Z">
@@ -590,7 +589,7 @@
             </div>
           </td>
           <td>Outside geofence</td>
-          <td><span class="status status-active">Moving</span></td>
+          <td><span class="status status-out-of-service">Out of service</span></td>
           <td class="num">trailer</td>
           <td class="num">2026-11-23T22:04:00Z</td>
           <td class="num">41.05000, -73.55000</td>
@@ -601,10 +600,10 @@
     </div>
     <p class="note">
       Membership is computed from each asset's latest GPS fix against Address geofences
-      (circle radius or polygon). Overlapping geofences list every match. Status uses
-      Readings assetStatus when available, then vehicle engine state, then GPS speed.
-      Use search to filter by asset, geofence, or status. Click a column header to sort;
-      click again to reverse.
+      (circle radius or polygon). Overlapping geofences list every match. Status comes
+      from the Asset Status attribute (In service / Out of service). Use search to
+      filter by asset, geofence, or status. Click a column header to sort; click again
+      to reverse.
     </p>
   </main>
 
